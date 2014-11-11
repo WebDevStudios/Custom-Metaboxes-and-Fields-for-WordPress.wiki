@@ -109,7 +109,7 @@ Standard text field which enforces a url. Example:
 
 ```php
 array(
-	'name' => __( 'Website URL', 'cmb' ),
+	'name' => __( 'Website URL', 'cmb2' ),
 	'id'   => $prefix . 'facebookurl',
 	'type' => 'text_url',
 	// 'protocols' => array( 'http', 'https', 'ftp', 'ftps', 'mailto', 'news', 'irc', 'gopher', 'nntp', 'feed', 'telnet' ), // Array of allowed protocols
@@ -270,9 +270,9 @@ array(
 	'id'      => $prefix . 'test_radio',
 	'type'    => 'radio',
 	'options' => array(
-		'standard' => __( 'Option One', 'cmb' ),
-		'custom'   => __( 'Option Two', 'cmb' ),
-		'none'     => __( 'Option Three', 'cmb' ),
+		'standard' => __( 'Option One', 'cmb2' ),
+		'custom'   => __( 'Option Two', 'cmb2' ),
+		'none'     => __( 'Option Three', 'cmb2' ),
 	),
 ),
 ```
@@ -286,9 +286,9 @@ array(
 	'id'      => $prefix . 'test_radio_inline',
 	'type'    => 'radio_inline',
 	'options' => array(
-		'standard' => __( 'Option One', 'cmb' ),
-		'custom'   => __( 'Option Two', 'cmb' ),
-		'none'     => __( 'Option Three', 'cmb' ),
+		'standard' => __( 'Option One', 'cmb2' ),
+		'custom'   => __( 'Option Two', 'cmb2' ),
+		'none'     => __( 'Option Three', 'cmb2' ),
 	),
 ),
 ```
@@ -319,9 +319,9 @@ array(
 	'id'      => $prefix . 'test_select',
 	'type'    => 'select',
 	'options' => array(
-		'standard' => __( 'Option One', 'cmb' ),
-		'custom'   => __( 'Option Two', 'cmb' ),
-		'none'     => __( 'Option Three', 'cmb' ),
+		'standard' => __( 'Option One', 'cmb2' ),
+		'custom'   => __( 'Option Two', 'cmb2' ),
+		'none'     => __( 'Option Three', 'cmb2' ),
 	),
 	'default' => 'custom',
 ),
@@ -476,7 +476,7 @@ array(
 **Note:** Text added in a `oembed` field will not automatically display the embed in your theme. To generate the embed in your theme, this is a method you could use:
 
 ```
-$url = esc_html( cmb_get_option( 'cmb_options', 'video_url_option_id' ) );
+$url = esc_html( cmb2_get_option( 'cmb2_options', 'video_url_option_id' ) );
 echo wp_oembed_get( $url );
 ```
 
@@ -487,11 +487,11 @@ Hybrid field that supports adding other fields as a repeatable group. Example:
 array(
 	'id'          => $prefix . 'repeat_group',
 	'type'        => 'group',
-	'description' => __( 'Generates reusable form entries', 'cmb' ),
+	'description' => __( 'Generates reusable form entries', 'cmb2' ),
 	'options'     => array(
-		'group_title'   => __( 'Entry {#}', 'cmb' ), // since version 1.1.4, {#} gets replaced by row number
-		'add_button'    => __( 'Add Another Entry', 'cmb' ),
-		'remove_button' => __( 'Remove Entry', 'cmb' ),
+		'group_title'   => __( 'Entry {#}', 'cmb2' ), // since version 1.1.4, {#} gets replaced by row number
+		'add_button'    => __( 'Add Another Entry', 'cmb2' ),
+		'remove_button' => __( 'Remove Entry', 'cmb2' ),
 		'sortable'      => true, // beta
 	),
 	// Fields array works the same, except id's only need to be unique for this group. Prefix is not needed.
@@ -583,10 +583,10 @@ Most (if not all) fields support these parameters:
 
 	```php
 	array(
-		'name'       => __( 'Test Text', 'cmb' ),
+		'name'       => __( 'Test Text', 'cmb2' ),
 		'id'         => $prefix . 'test_text',
 		'type'       => 'text',
-		'show_on_cb' => 'cmb_only_show_for_user_1', // function should return a bool value
+		'show_on_cb' => 'cmb2_only_show_for_user_1', // function should return a bool value
 	),
 
 	...
@@ -596,10 +596,10 @@ Most (if not all) fields support these parameters:
 	 * @param  object $field Current field object
 	 * @return bool          True if current user's ID is 1
 	 */
-	function cmb_only_show_for_user_1( $field ) {
+	function cmb2_only_show_for_user_1( $field ) {
 		// Returns true if current user's ID is 1, else false
 		return 1 === get_current_user_id();
 	}
 	```
-* `escape_cb`: Bypass the CMB escaping (escapes before display) methods with your own callback. Set to `false` if you do not want any escaping (not recommended).
-* `sanitization_cb`: Bypass the CMB sanitization (sanitizes before saving) methods with your own callback. Set to `false` if you do not want any sanitization (not recommended).
+* `escape_cb`: Bypass the cmb2 escaping (escapes before display) methods with your own callback. Set to `false` if you do not want any escaping (not recommended).
+* `sanitization_cb`: Bypass the cmb2 sanitization (sanitizes before saving) methods with your own callback. Set to `false` if you do not want any sanitization (not recommended).
