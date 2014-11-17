@@ -2,12 +2,12 @@ This code is designed to be run inside themes and plugins. I typically put it in
 
 ### Create Metaboxes
 
-First you add a filter to `cmb2_meta_boxes` that adds your metabox to the $meta_boxes array. It is also a good idea to define a `$prefix` variable.
+First you add a filter to `cmb_meta_boxes` that adds your metabox to the $meta_boxes array. It is also a good idea to define a `$prefix` variable.
 
 ```php
 <?php
 function be_sample_metaboxes( $meta_boxes ) {
-	$prefix = '_cmb2_'; // Prefix for all fields
+	$prefix = '_cmb_'; // Prefix for all fields
 	$meta_boxes['test_metabox'] = array(
 		'id' => 'test_metabox',
 		'title' => 'Test Metabox',
@@ -27,7 +27,7 @@ function be_sample_metaboxes( $meta_boxes ) {
 
 	return $meta_boxes;
 }
-add_filter( 'cmb2_meta_boxes', 'be_sample_metaboxes' );
+add_filter( 'cmb_meta_boxes', 'be_sample_metaboxes' );
 ```
 
 This creates a metabox titled "Text Metabox" that shows up on all pages and contains a single text field. The important things to note are that you're adding to the existing $meta_boxes array ( `$meta_boxes[] = ... ` ) and at the end you're returning the whole array. 
@@ -39,15 +39,15 @@ Once you've set up your metaboxes, you'll need to add the initialization functio
 ```php
 <?php
 // Initialize the metabox class
-add_action( 'init', 'be_initialize_cmb2_meta_boxes', 9999 );
-function be_initialize_cmb2_meta_boxes() {
-	if ( !class_exists( 'cmb2_Meta_Box' ) ) {
+add_action( 'init', 'be_initialize_cmb_meta_boxes', 9999 );
+function be_initialize_cmb_meta_boxes() {
+	if ( !class_exists( 'cmb_Meta_Box' ) ) {
 		require_once( 'lib/metabox/init.php' );
 	}
 }
 ```
 
-The important things to note here are that you're first checking to see if the `cmb2_Meta_Box` class exists, and if it doesn't you're calling the init.php file. Make sure you're linking to the file correctly. I typically use a theme or plugin constant (not shown in above code). Simply putting the require_once() function call inside your functions.php file will not work, so make sure that you attach it via the shown add_action().
+The important things to note here are that you're first checking to see if the `cmb_Meta_Box` class exists, and if it doesn't you're calling the init.php file. Make sure you're linking to the file correctly. I typically use a theme or plugin constant (not shown in above code). Simply putting the require_once() function call inside your functions.php file will not work, so make sure that you attach it via the shown add_action().
 
 ### Display the Metadata
 
@@ -92,7 +92,7 @@ After loading the page content with get_template_part( 'content', 'page' ), we'l
 ```php
 <?php
 global $post;
-$text = get_post_meta( $post->ID, '_cmb2_test_text', true );
+$text = get_post_meta( $post->ID, '_cmb_test_text', true );
 echo $text;
 ?>
 ```
@@ -125,7 +125,7 @@ get_header(); ?>
 
 					<?php
 					global $post;
-					$text = get_post_meta( $post->ID, '_cmb2_test_text', true );
+					$text = get_post_meta( $post->ID, '_cmb_test_text', true );
 					echo $text;
 					?>
 
