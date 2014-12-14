@@ -90,7 +90,7 @@ class myprefix_Admin {
 		?>
 		<div class="wrap cmb_options_page <?php echo $this->key; ?>">
 			<h2><?php echo esc_html( get_admin_page_title() ); ?></h2>
-			<?php cmb2_metabox_form( $this->option_metabox(), $this->key ); ?>
+			<?php cmb_metabox_form( $this->option_metabox(), $this->key ); ?>
 		</div>
 		<?php
 	}
