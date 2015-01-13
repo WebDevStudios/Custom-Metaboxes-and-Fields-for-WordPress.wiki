@@ -29,7 +29,7 @@ This snippet has a few things going on:
 
 * `cmb2_render_text_email` -- By adding an action to this hook, we are essentially creating the new field type. This action defines what code gets executed when you instantiate a field type called `text_email` in the library. This first parameter, the hook name, must be `cmb2_render_` followed by the field type name.
 * `rrh_cmb2_render_text_email` -- This is the name of your custom function that gets executed when you instantiate a field type called `text_email`. It can be called whatever you want, but it must match a function you define elsewhere in your code.
-* `10` -- This is the priority for this action, the order in which it is executed. (The exact number matter should not matter unless you have multiple action on this hook.)
+* `10` -- This is the priority for this action, the order in which it is executed. (The exact number should not matter unless you have multiple actions on this hook.)
 * `5` -- This is the number of parameters your custom function will receive. This hook can accept up to 5 parameters:
 	* `field_args`: The array of this field's arguments. It will contain all the arguments that you passed to it as well as some default arguments filled in.
 	* `$escaped_value`: The value of this field passed through the escaping filter. It defaults to `sanitize_text_field`. If you need the unescaped value, you can access it via `$field_type_object->value()`.
