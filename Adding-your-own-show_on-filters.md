@@ -10,6 +10,7 @@ The filter passes two parameters:
 Make sure you check early on to see if this filter should be running (check `$meta_box['show_on']['key']` ). Since this runs on every metabox, you'll want to return `$display` (the default) instead of true so you don't override the other show_on filters. At the end, either return true to display it or false to not display it.
 
 #### Examples:
+1. [Exclude on page templates](/WebDevStudios/Custom-Metaboxes-and-Fields-for-WordPress/wiki/Adding-your-own-show_on-filters#wiki-example-exclude-on-page-templates)
 1. [Exclude on IDs](/WebDevStudios/Custom-Metaboxes-and-Fields-for-WordPress/wiki/Adding-your-own-show_on-filters#wiki-example-exclude-on-ids)
 1. [Exclude on New Post Screens](/WebDevStudios/Custom-Metaboxes-and-Fields-for-WordPress/wiki/Adding-your-own-show_on-filters#wiki-example-exclude-on-new-post-screens)
 1. [Exclude on non top level posts](/WebDevStudios/Custom-Metaboxes-and-Fields-for-WordPress/wiki/Adding-your-own-show_on-filters#wiki-example-exclude-on-non-top-level-posts)
@@ -22,6 +23,44 @@ Make sure you check early on to see if this filter should be running (check `$me
 1. [Show metabox for certain user-roles](/WebDevStudios/Custom-Metaboxes-and-Fields-for-WordPress/wiki/Adding-your-own-show_on-filters#wiki-example-show-metabox-for-certain-user-roles)
 
 _Have you made some useful show_on filters? List them as examples here so others can use them._
+
+### Example: Exclude on page templates
+
+Let's say you wanted to build a filter that allowed a metabox to show up everywhere except a specified list of page templates. So it's basically the reverse of the Include on page templates filter. Here's what the code might look like (in your theme's functions.php file):
+
+```php
+<?php
+/**
+ * Exclude metaboxes on specific page templates
+ * @author Hicham Radi
+ * @link https://github.com/jaredatch/Custom-Metaboxes-and-Fields-for-WordPress/wiki/Adding-your-own-show_on-filters
+ *
+ * @param bool $display
+ * @param array $meta_box
+ * @return bool display metabox
+ */
+function cs_exclude_on_page_template( $display, $meta_box ) {
+
+	if ( ! isset( $meta_box['show_on']['key'] ) || 'exclude-page-template' !== $meta_box['show_on']['key'] )
+		return $display;
+
+	$object_id = cmb_Meta_Box::get_object_id();
+
+	if ( ! $object_id || cmb_Meta_Box::get_object_type() !== 'post' )
+		return false;
+
+	// Get current template
+	$current_template = get_post_meta( $object_id, '_wp_page_template', true );
+
+	// See if there's a match
+	if ( $current_template && in_array( $current_template, (array) $meta_box['show_on']['value'] ) )
+		return false;
+
+	return true;
+		
+}
+add_filter( 'cmb_show_on', 'cs_exclude_on_page_template', 10, 2 );
+```
 
 ### Example: Exclude on IDs
 
