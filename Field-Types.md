@@ -458,6 +458,15 @@ array(
 	// 'preview_size' => array( 100, 100 ), // Default: array( 50, 50 )
 ),
 ```
+
+调用显示方法：
+<?php $images = get_post_meta($post->ID, 'wpyou_test_file_list', true); // 获取图片数组 ?>
+<?php if(!empty($images)) foreach($images as $img) : ?>
+	<li><img src="<?php echo $img; ?>" /></li>
+<?php endforeach; ?>
+
+
+
 ##### Extra Parameters:
 
 * `preview_size` Changes the size of the preview images in the field. Default: array( 50, 50 ).
