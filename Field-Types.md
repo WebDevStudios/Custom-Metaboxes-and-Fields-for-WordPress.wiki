@@ -461,9 +461,7 @@ array(
 
 调用显示方法：
 <?php $images = get_post_meta($post->ID, 'wpyou_test_file_list', true); // 获取图片数组 ?>
-<?php if(!empty($images)) foreach($images as $img) : ?>
-	<li><img src="<?php echo $img; ?>" /></li>
-<?php endforeach; ?>
+<?php if(!empty($images)) foreach($images as $img) : ?><li><img src="<?php echo $img; ?>" /></li><?php endforeach; ?>
 
 
 
